@@ -6,6 +6,7 @@ const removeBtn = document.getElementById("clearBtn");
 addTaskBtn.addEventListener("click", addTask);
 removeBtn.addEventListener("click", clearTasks);
 
+
 function addTask() {
 
     const taskText = taskInput.value.trim();

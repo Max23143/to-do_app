@@ -1,24 +1,157 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Spandan's Todo App</title>
-    <link rel="stylesheet" href="stylle.css" />
-  </head>
-  <body>
-    <p>Manage your daily tasks easily</p>
-    <input type="text" id="taskInput" placeholder="Enter a task" />
-    <div id="buttons">
-      <button id="addBtn">Add Task</button>
-      <button id="clearBtn">Clear Tasks</button>
-    </div>
-    <ul id="taskList">
-      <li>Study JS</li>
-      <li>Practice CSS</li>
-      <li>Build Portfolio</li>
-    </ul>
 
-    <script src="script.js" defer></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: black;
+      color: white;
+    }
+
+    h1,
+    p {
+      text-shadow: 1px 1px 2px purple;
+      transition: color 0.3s ease;
+      transition-property:
+        left 0.1s ease,
+        color;
+      scale: 1.2;
+      text-align: center;
+    }
+
+    form {
+      max-width: 400px;
+      margin: auto;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      box-sizing: border-box;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: white;
+      color: black;
+      border: none;
+      cursor: pointer;
+      transition:
+        transform 0.3s ease,
+        background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: purple;
+      color: white;
+      transform: scale(1.5);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 3;
+      }
+    }
+
+    h1,
+    p {
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    .card {
+      width: 220px;
+      padding: 20px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Form</h1>
+  <p>Please fill out the form below:</p>
+  <div class="container">
+    <form action="/submit" method="post" id = "signUpForm">
+      <input type="text" name="name" id = "name" placeholder="Your Name" required /><br /><br />
+      <p  id = "nameMessage"></p>
+      <input type="email" name="email" id = "email" placeholder="Your Email" required /><br /><br />
+      <p id = "emailMessage"></p>
+      <textarea name="message" id = "message" placeholder="Your Message for to-do list" required></textarea><br /><br />
+      <p id = "messageMessage"></p>
+      <input type="password" name="password" id = "password" placeholder="Your Password" required /><br /><br />
+      <p id = "passwordMessage"></p>
+
+      <button id = "submitBtn" type="submit">Submit</button>
+    </form>
+  </div>
+  <script>
+    const name = document.querySelector("#name");
+    const email = document.querySelector("#email");
+    const message = document.querySelector("#message");
+    const password = document.querySelector("#password");
+    const form = document.querySelector("form");
+    const Btn = document.querySelector("#submitBtn");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let isValid = true;
+      if (name.value.trim() === "") {
+        document.querySelector("#nameMessage").textContent = "Name is required.";
+      } else {
+        document.querySelector("#nameMessage").textContent = "";
+      }
+
+      if (email.value.trim() === "") {
+        document.querySelector("#emailMessage").textContent = "Email is required.";
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+        document.querySelector("#emailMessage").textContent = "Please enter a valid email address.";
+      }else {
+        document.querySelector("#emailMessage").textContent = "";
+      }
+
+      if (message.value.trim() === "") {
+        document.querySelector("#messageMessage").textContent = "Message is required.";
+      } else if (message.value.trim().length < 10) {
+        document.querySelector("#messageMessage").textContent = "Message must be at least 10 characters long.";
+      }else {
+        document.querySelector("#messageMessage").textContent = "";
+      }
+
+      if (password.value.trim() === "") {
+        document.querySelector("#passwordMessage").textContent = "Password is required.";
+      } else if(password.value.length < 6 || password.value.length > 20 || password.value.includes("@") || password.value.includes(".") || password.value.includes(" ") || !/[A-Z]/.test(password.value) || !/[a-z]/.test(password.value) || !/[0-9]/.test(password.value)) {
+        document.querySelector("#passwordMessage").textContent = "Password must be between 6 and 20 characters and must contain at least one uppercase letter, one lowercase letter, and one digit and it cannot contain '@', '.', or spaces.";
+      } else {
+        document.querySelector("#passwordMessage").textContent = "";
+      }
+
+      if (isValid) {
+        window.location.href = "dashboard.html";
+      }
+    });
+    
+
+  </Script>
+</body>
+
 </html>
